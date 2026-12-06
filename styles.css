@@ -270,6 +270,70 @@ main:focus { outline: none; }
   fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 
+/* Visión + Valores (dos tarjetas) */
+.purpose { gap: 1.75rem; align-items: stretch; }
+.purpose .card { padding: clamp(2rem, 4vw, 2.75rem); }
+.purpose h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+.purpose-vision { display: flex; flex-direction: column; }
+.purpose-vision::before {
+  content: ""; position: absolute; left: -4rem; bottom: -4rem;
+  width: 12rem; height: 12rem; border-radius: 50%;
+  border: 2px solid rgba(249, 179, 57, .35);
+}
+.vision-text {
+  position: relative;
+  font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6;
+  color: #fff; margin: 0;
+  padding-left: 1.1rem; border-left: 3px solid var(--yellow);
+}
+.purpose-values { border-top: 0; }
+.purpose-values::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: var(--grad-line);
+}
+.values { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
+.value {
+  display: flex; align-items: center; gap: 1rem;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: .9rem 1.1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.value:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.value strong { display: block; font-family: var(--font-head); font-size: 1.05rem; color: var(--slate); }
+.value span:not(.value-icon) { color: var(--muted); }
+.value-icon {
+  flex: none; display: grid; place-items: center;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+}
+.value-icon svg {
+  width: 1.3rem; height: 1.3rem;
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.value-teal   .value-icon { background: var(--teal); }
+.value-yellow .value-icon { background: var(--yellow); }
+.value-yellow .value-icon svg { stroke: var(--slate-deep); }
+.value-purple .value-icon { background: var(--purple); }
+.value-teal   { border-left: 4px solid var(--teal); }
+.value-yellow { border-left: 4px solid var(--yellow); }
+.value-purple { border-left: 4px solid var(--purple); }
+
+/* Quiénes somos: valores como etiquetas */
+.value-chips { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-head); font-weight: 600; font-size: .92rem;
+  padding: .45rem 1rem; border-radius: 999px;
+  background: #fff; border: 1px solid var(--border); color: var(--slate);
+  box-shadow: 0 4px 12px rgba(50, 63, 71, .06);
+}
+.chip::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; }
+.chip-teal::before   { background: var(--teal); }
+.chip-yellow::before { background: var(--yellow); }
+.chip-purple::before { background: var(--purple); }
+.about-subtitle { font-size: 1.15rem; margin: 1.75rem 0 .9rem; }
+
 .list { padding-left: 1.2rem; margin: 0; }
 .list li { margin-bottom: .3rem; }
 .list li::marker { color: var(--purple); }
@@ -295,15 +359,24 @@ main:focus { outline: none; }
 
 /* Comisión directiva */
 .board { margin-top: 4rem; }
-.board-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.board-title { font-size: 1.5rem; margin-bottom: .6rem; }
+.board-intro { color: var(--muted); max-width: 62ch; margin: 0 0 1.75rem; }
 .board-grid {
   list-style: none; padding: 0; margin: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
 }
-.member { padding: 1.75rem 1.5rem; text-align: center; border-top: 5px solid var(--teal); }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .board-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.member-slate { border-top-color: var(--slate); }
+.member-slate .avatar { background: var(--slate); }
+.member-slate .card-kicker { color: var(--slate); }
+.member { padding: 1.6rem 1.1rem; text-align: center; border-top: 5px solid var(--teal); }
 .member h4 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; color: var(--slate); margin: 0 0 .4rem; line-height: 1.3; }
-.member p:last-child { margin: 0; font-size: .92rem; color: var(--muted); }
+.member p:last-child { margin: 0; font-size: .9rem; line-height: 1.4; color: var(--muted); }
 .member .card-kicker { color: var(--teal-dark); }
+.member-titles { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .9rem; color: var(--muted); line-height: 1.4; }
+.member-titles li + li { padding-top: .35rem; border-top: 1px dashed var(--border); }
 .avatar {
   display: grid; place-items: center; margin: 0 auto 1rem;
   width: 4rem; height: 4rem; border-radius: 50%;
@@ -356,7 +429,19 @@ main:focus { outline: none; }
 
 /* Contacto */
 .contact-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.contact-list .card { padding: 1.5rem; display: flex; flex-direction: column; gap: .25rem; border-top: 4px solid var(--teal); }
+.contact-list .card { padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: .3rem; border-top: 4px solid var(--teal); }
+.contact-icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-radius: 14px; margin-bottom: .75rem; background: var(--teal);
+}
+.contact-icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contact-icon-wa { background: #25d366; }
+.contact-icon-wa svg { fill: #fff; stroke: none; width: 1.55rem; height: 1.55rem; }
+.contact-icon-map { background: var(--purple); }
+.contact-value { font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; color: var(--slate); overflow-wrap: anywhere; }
+a.contact-value { color: var(--teal-dark); text-decoration: none; }
+a.contact-value:hover { text-decoration: underline; }
+.contact-hint { font-size: .9rem; color: var(--muted); }
 .contact-list .card:nth-child(2) { border-top-color: var(--yellow); }
 .contact-list .card:nth-child(3) { border-top-color: var(--purple); }
 .contact-label {
