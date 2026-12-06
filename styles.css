@@ -482,6 +482,68 @@ a.contact-value:hover { text-decoration: underline; }
   .board-grid { grid-template-columns: 1fr; }
 }
 
+/* =========================================================
+   Animaciones
+   ========================================================= */
+
+/* Encabezado: sombra suave al bajar */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(50, 63, 71, .1); }
+
+/* Portada: entrada al cargar la página */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: translateX(40px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.hero-inner > * { animation: fade-up .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-inner > *:nth-child(1) { animation-delay: .1s; }
+.hero-inner > *:nth-child(2) { animation-delay: .25s; }
+.hero-inner > *:nth-child(3) { animation-delay: .4s; }
+.hero-inner > *:nth-child(4) { animation-delay: .55s; }
+.hero-photo { animation: photo-in 1s .35s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-photo img { animation: float 7s 1.5s ease-in-out infinite; }
+
+.card { transition: transform .25s ease, box-shadow .25s ease; }
+
+/* Aparición al hacer scroll (las clases las agrega script.js) */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity .7s cubic-bezier(.2, .7, .2, 1),
+    transform .7s cubic-bezier(.2, .7, .2, 1),
+    box-shadow .25s ease;
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+.reveal-up    { transform: translateY(32px); }
+.reveal-left  { transform: translateX(-40px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-zoom  { transform: scale(.92); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Tarjetas: se elevan al pasar el mouse */
+.purpose > .card.is-visible:hover,
+.member.is-visible:hover,
+.course.is-visible:hover,
+.contact-list > .card.is-visible:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(50, 63, 71, .14);
+}
+.member .avatar { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.member:hover .avatar { transform: scale(1.1) rotate(-4deg); }
+.contact-icon, .icon-tile { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.card:hover .contact-icon, .card:hover .icon-tile { transform: scale(1.1) rotate(-6deg); }
+.chip { transition: transform .2s ease; }
+.chip:hover { transform: translateY(-3px); }
+.btn:hover { transform: translateY(-2px); }
+
 /* Respeta a quien prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
